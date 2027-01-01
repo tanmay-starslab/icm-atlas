@@ -30,6 +30,10 @@ Detailed notes for each release are on the [Releases](https://github.com/tanmay-
   whole components catalogue, the server catalogue loads on demand, app modules are preloaded, the phone story still is
   preloaded, and js, css and data are cached for 5 minutes (vendor files for a year).
 
+### Fixed
+- **3D view of most clusters**: the page refused the whole 3D data set of 361 of 382 clusters since 15 December 2026, when seven new gas fields
+  were added to their hosted manifests. It now skips a field it does not know and draws the others.
+
 ## [1.0.0] - 2026-11-16
 
 First tagged release of the site at https://galaxies.tanmaysingh.uk.
