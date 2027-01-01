@@ -35,18 +35,18 @@
 //   that has no gas.vectors). setWeight(k) picks their weight (nH or an ion with cubes; viewer.weight reads it),
 //   setTransfer({W, opacity, cmap}) their window (±W km/s, 0..W for vmag and sigmalos); viewer.velocity = {V, units, frame} or null.
 // ------------------------------------------------------------------------------------------------------------------------
-import {initLiquidSeg} from "./liquidtabs.js?v=20261124c";   /* CSS-only liquid drop behind the Field and Render mode rows */
-import {lut, cssGradient, NAMES as CMAPS, VEL_NAMES} from "./colormaps.js?v=20261124c";
+import {initLiquidSeg} from "./liquidtabs.js?v=20270101a";   /* CSS-only liquid drop behind the Field and Render mode rows */
+import {lut, cssGradient, NAMES as CMAPS, VEL_NAMES} from "./colormaps.js?v=20270101a";
 import {VOL_KEYS, ION_KEYS, decodeU8, gunzipIfNeeded, loadManifestV2, viewPlan, speciesList, MU_ZERO,
   VEL_KEYS, VEL_COMP_KEYS, velocityInfo, velocityList, packVelocity,
   DERIVED_KEYS, derivedList, derivedMeta, computeDerivedCube,
-  initFastVizWasm, wasm_cast_cube_ray, wasm_synthesize_voigt_12ions, wasm_decode_lut_volume} from "./vizdata.js?v=20261124c";
-import {makeMaterial} from "./raymarch.js?v=20261124c";
-import {makeLoader, HostError, fetchText} from "./vizload.js?v=20261124c";
-import {preset as tfPreset, encodeTF, decodeTF, buildTF, tfUniforms, defaultWRef, histogram2D, GMAX_DEFAULT, THOR, NELSON16, TF_W, TF_H} from "./tf.js?v=20261124c";
-import {createTfEditor, histCodes, histWindow} from "./tfeditor.js?v=20261124c";
-import {initTips} from "./tips.js?v=20261124c";
-import {sfx} from "./uisound.js?v=20261124c";
+  initFastVizWasm, wasm_cast_cube_ray, wasm_synthesize_voigt_12ions, wasm_decode_lut_volume} from "./vizdata.js?v=20270101a";
+import {makeMaterial} from "./raymarch.js?v=20270101a";
+import {makeLoader, HostError, fetchText} from "./vizload.js?v=20270101a";
+import {preset as tfPreset, encodeTF, decodeTF, buildTF, tfUniforms, defaultWRef, histogram2D, GMAX_DEFAULT, THOR, NELSON16, TF_W, TF_H} from "./tf.js?v=20270101a";
+import {createTfEditor, histCodes, histWindow} from "./tfeditor.js?v=20270101a";
+import {initTips} from "./tips.js?v=20270101a";
+import {sfx} from "./uisound.js?v=20270101a";
 
 export {VOL_KEYS, decodeU8, gunzipIfNeeded, speciesList, derivedList, velocityList,
   initFastVizWasm, wasm_cast_cube_ray, wasm_synthesize_voigt_12ions, wasm_decode_lut_volume};
@@ -927,9 +927,9 @@ vec3 starAt(vec3 p, int l) {`)
   let species = null, wanted = null, mode = "integral", emisLine = DEFAULT_EMIS_LINE, loadTok = 0;
   let cloudyModP = null, cloudyLutP = null;
   async function ensureCloudy() {
-    if (!cloudyModP) cloudyModP = import("./cloudy_emissivity.js?v=20261124c");
+    if (!cloudyModP) cloudyModP = import("./cloudy_emissivity.js?v=20270101a");
     const mod = await cloudyModP;
-    if (!cloudyLutP) cloudyLutP = mod.loadCloudyLut({binUrl: "data/cloudy_emissivity_z0.bin?v=20261124c", metaUrl: "data/cloudy_emissivity_meta.json?v=20261124c"});
+    if (!cloudyLutP) cloudyLutP = mod.loadCloudyLut({binUrl: "data/cloudy_emissivity_z0.bin?v=20270101a", metaUrl: "data/cloudy_emissivity_meta.json?v=20270101a"});
     const cLut = await cloudyLutP;
     return {mod, lut: cLut};
   }
@@ -2000,7 +2000,7 @@ vec3 starAt(vec3 p, int l) {`)
   document.addEventListener("fullscreenchange", fsChanged); document.addEventListener("webkitfullscreenchange", fsChanged);
   q("#v3-fs").addEventListener("click", () => toggleFullscreen());
   q("#v3-fs-stage").addEventListener("click", () => toggleFullscreen());
-  q("#v3-head").addEventListener("click", () => import("./headctl.js?v=20261124c").then(H => H.toggle(viewer, q("#v3-head"))));   /* head, hand and tilt control, loaded on first use */
+  q("#v3-head").addEventListener("click", () => import("./headctl.js?v=20270101a").then(H => H.toggle(viewer, q("#v3-head"))));   /* head, hand and tilt control, loaded on first use */
   q("#v3-fs-exit").addEventListener("click", () => toggleFullscreen(false));
   q("#v3-ctl-toggle").addEventListener("click", () => setPanel(ctlBox.hidden));
 
@@ -2205,7 +2205,7 @@ vec3 starAt(vec3 p, int l) {`)
       ...extra
     };
   }
-  const loadExport = () => import("./export3d.js?v=20261124c");
+  const loadExport = () => import("./export3d.js?v=20270101a");
   const exportPNG = async (o = {}) => (await loadExport()).exportPNG(viewer, readExportOpts(o));
   const exportSVG = async (o = {}) => (await loadExport()).exportSVG(viewer, readExportOpts(o));
   const exportPDF = async (o = {}) => (await loadExport()).exportPDF(viewer, readExportOpts(o));

@@ -56,10 +56,12 @@ const mut = [
   ["3 webp parts", m => { m.stars.cubes.S1.webp.paths.pop(); }],
   ["raw_bytes", m => { m.stars.cubes.S1.raw_bytes = n ** 3; }],
   ["path naming", m => { m.gas.fields.nH.cubes.L1.gz.path = "gas/L1/nH.u8.gz"; }],
-  ["unknown field", m => { m.gas.fields.XX = m.gas.fields.nH; }],
 ];
 for (const [name, f] of mut) { const m = JSON.parse(JSON.stringify(M)); f(m); let e = null; try { validateManifestV2(m); } catch (x) { e = x.message; }
   check(e !== null, `validateManifestV2 rejects mutation "${name}": ${e}`); }
+/* a gas field this page does not know (hosted data gains fields first) is dropped; every known field stays */
+{ const m = JSON.parse(JSON.stringify(M)), keys = Object.keys(M.gas.fields); m.gas.fields = {XX: m.gas.fields.nH, ...m.gas.fields}; let e = null; try { validateManifestV2(m); } catch (x) { e = x.message; }
+  check(e === null && Object.keys(m.gas.fields).join() === keys.join(), `validateManifestV2 skips an unknown gas field and keeps the others (${e})`); }
 
 /* Phase 3: the 12-ion ladder (tngsight/ions.json is the single source; tngsight.vizpack.VOL_KEYS = nH, T, Z + its keys) */
 const REG = JSON.parse(readFileSync(join(HERE, "../../tngsight/ions.json"), "utf8")).ions.sort((a, b) => a.order - b.order);
